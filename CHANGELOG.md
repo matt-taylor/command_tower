@@ -6,7 +6,7 @@ Email sender setting. No migration, no API change. See the [upgrade guide](docs/
 
 ### Added
 
-- `config.email.from` (default empty): the sender of every CommandTower email, name and address together, for example `"My App <no-reply@example.com>"`. It applies to password reset, email verification and Messaging email. Left empty, From is the SMTP username, as before.
+- `config.email.from` (default empty): the sender of every CommandTower email, name and address together, for example `"My App <no-reply@example.com>"`. It applies to password reset, email verification and Messaging email. Left empty, From is the SMTP username, as before. A malformed value is refused at boot.
 
 ## 0.27.0
 

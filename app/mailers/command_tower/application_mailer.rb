@@ -7,17 +7,13 @@ module CommandTower
     default from: -> { from_address }
     layout "mailer"
 
-    # The host's configured sender, or the SMTP username when it sets none.
-    def self.from_address
-      CommandTower.config.email.from.presence || smtp_from_address
-    end
-
     def self.smtp_from_address
       CredentialResolution.resolve(:smtp).user_name.presence || FALLBACK_FROM
     end
 
+    # The host's configured sender, or the SMTP username when it sets none.
     def from_address
-      self.class.from_address
+      CommandTower.config.email.from.presence || smtp_from_address
     end
 
     def smtp_from_address

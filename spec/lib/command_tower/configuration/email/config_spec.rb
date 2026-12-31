@@ -18,19 +18,47 @@ RSpec.describe CommandTower::Configuration::Email::Config do
     expect(email).to respond_to(:delivery_method)
   end
 
-  it "has no sender by default" do
-    expect(described_class.new.from).to eq("")
-  end
+  describe "#from" do
+    let(:config) { described_class.new }
+    let(:smtp_settings) { -> { Rails.configuration.action_mailer.smtp_settings } }
+    let(:generated_initializer) do
+      CommandTower.config.class.composer_generate_config(wrapping: "CommandTower.configure")
+    end
 
-  it "leaves the SMTP settings alone when the sender is set" do
-    expect { described_class.new.from = "My App <no-reply@example.com>" }
-      .not_to(change { Rails.configuration.action_mailer.smtp_settings })
-  end
+    it "is empty by default" do
+      expect(config.from).to eq("")
+    end
 
-  it "documents the sender in the generated initializer" do
-    generated = CommandTower.config.class.composer_generate_config(wrapping: "CommandTower.configure")
+    it "leaves the SMTP settings alone when set" do
+      expect { config.from = "My App <no-reply@example.com>" }.not_to change(&smtp_settings)
+    end
 
-    expect(generated).to include('# config.email.from = ""')
+    it "is documented in the generated initializer" do
+      expect(generated_initializer).to include('# config.email.from = ""')
+    end
+
+    [
+      "",
+      "no-reply@example.com",
+      "Pat's App <no-reply@example.com>",
+      '"Example, Inc." <no-reply@example.com>'
+    ].each do |sender|
+      it "accepts #{sender.inspect}" do
+        expect { config.from = sender }.not_to raise_error
+      end
+    end
+
+    [
+      "My App",
+      "smtp-login",
+      "My App <no-reply@example.com",
+      "Example, Inc. <no-reply@example.com>",
+      "one@example.com, two@example.com"
+    ].each do |sender|
+      it "refuses #{sender.inspect}" do
+        expect { config.from = sender }.to raise_error(ClassComposer::ValidatorError, /Must be one address/)
+      end
+    end
   end
 
   describe "#gmail!" do

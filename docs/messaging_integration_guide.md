@@ -140,10 +140,10 @@ Pagination detail: [pagination.md](pagination.md). Full catalog: [api_reference.
 config.email.from = "My App <no-reply@example.com>"
 ```
 
-- Put the name in double quotes inside the string if it contains a comma or other punctuation reserved in email headers: `'"Example, Inc." <no-reply@example.com>'`. An apostrophe needs no quotes.
-- Left empty (the default), From is the SMTP username (`config.credentials.smtp.user_name`, a custom `credential_resolver`, or ENV `GMAIL_USER_NAME`).
-- Set it when the SMTP username is not an email address, as with providers that use a fixed login word. The provider must be allowed to send for the address's domain.
-- It changes only the sender. The SMTP login is resolved as before. Mailers the host defines itself do not read it.
+- A value that is not exactly one valid address is refused at boot. Put the name in double quotes inside the string if it contains a comma or other punctuation reserved in email headers: `'"Example, Inc." <no-reply@example.com>'`. An apostrophe needs no quotes.
+- Left empty (the default), From is the SMTP username (`config.credentials.smtp.user_name`, a custom `credential_resolver`, or ENV `GMAIL_USER_NAME`), or `from@example.com` when there is no complete SMTP login.
+- It is required when the SMTP username is not an email address, as with providers that use a fixed login word: without it, From would be that word. The provider must be allowed to send for the address's domain.
+- It changes only the sender. The SMTP login is resolved as before. Host mailers that do not inherit from `CommandTower::ApplicationMailer` do not read it.
 
 ## Email compliance (defined types)
 
