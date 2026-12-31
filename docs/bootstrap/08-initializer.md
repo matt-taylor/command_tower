@@ -99,7 +99,7 @@ Step 02 already set `:file` delivery in `development.rb`. In the initializer, se
 config.application.url = "http://localhost:8081"
 ```
 
-`8081` is one product’s Expo port. Use the port this host’s web app actually publishes, and put that same origin in `CORS_ALLOWED_ORIGINS` (step 01). Production SMTP is out of this manual’s deployment scope.
+`8081` is one product’s Expo port. Use the port this host’s web app actually publishes, and put that same origin in `CORS_ALLOWED_ORIGINS` (step 01). Production SMTP is out of this manual’s deployment scope. To choose the sender of the host's email, see [Email sender](../messaging_integration_guide.md#email-sender).
 
 ### Home Notices (optional)
 

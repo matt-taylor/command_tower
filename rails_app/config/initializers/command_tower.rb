@@ -212,6 +212,9 @@ CommandTower.configure do |config|
 
   # config.email.raise_delivery_errors = true
 
+  # Sender (From) of every CommandTower email, name and address together, such as "My App <no-reply@example.com>". Left empty, From is the SMTP username: [String]
+  # config.email.from = ""
+
   # ##############################
   # #                            #
   # ########  Messaging  #########

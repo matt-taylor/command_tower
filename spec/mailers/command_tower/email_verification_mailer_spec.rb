@@ -61,4 +61,8 @@ RSpec.describe CommandTower::EmailVerificationMailer do
       expect(html_body).to include("border: 2px dashed #{theme[:surface_border]}")
     end
   end
+
+  it_behaves_like "a mailer with a configurable sender" do
+    let(:deliver_mail) { described_class.verify_email("to@example.com", user, "123456").deliver_now }
+  end
 end

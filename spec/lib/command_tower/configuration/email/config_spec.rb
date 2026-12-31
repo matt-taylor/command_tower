@@ -18,6 +18,21 @@ RSpec.describe CommandTower::Configuration::Email::Config do
     expect(email).to respond_to(:delivery_method)
   end
 
+  it "has no sender by default" do
+    expect(described_class.new.from).to eq("")
+  end
+
+  it "leaves the SMTP settings alone when the sender is set" do
+    expect { described_class.new.from = "My App <no-reply@example.com>" }
+      .not_to(change { Rails.configuration.action_mailer.smtp_settings })
+  end
+
+  it "documents the sender in the generated initializer" do
+    generated = CommandTower.config.class.composer_generate_config(wrapping: "CommandTower.configure")
+
+    expect(generated).to include('# config.email.from = ""')
+  end
+
   describe "#gmail!" do
     let(:previous) do
       {

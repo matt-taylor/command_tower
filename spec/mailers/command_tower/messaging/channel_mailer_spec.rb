@@ -80,4 +80,8 @@ RSpec.describe CommandTower::Messaging::ChannelMailer do
       expect(ActionMailer::Base.deliveries.last.from).to eq(["from-cr@example.com"])
     end
   end
+
+  it_behaves_like "a mailer with a configurable sender" do
+    let(:deliver_mail) { described_class.deliver_rendered(rendered: build_rendered.call).deliver }
+  end
 end

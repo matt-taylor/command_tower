@@ -132,6 +132,19 @@ Pagination detail: [pagination.md](pagination.md). Full catalog: [api_reference.
 - iOS replaces an earlier delivered notification that has the same `collapseId`. Android collapse behaviour is governed by the Expo/FCM collapse rules and not guaranteed to replace a notification already shown; do not rely on it for correctness.
 - Shared-key warning: every push with the same key collapses into one, across types and conversations, for that device. Namespace the key (for example `<type>:<entity_id>`) and never reuse one key for unrelated notifications, or one will silently replace the other.
 
+## Email sender
+
+`config.email.from` sets the From of every CommandTower email: password reset, email verification and Messaging email. It is one string with the name and address together:
+
+```ruby
+config.email.from = "My App <no-reply@example.com>"
+```
+
+- Put the name in double quotes inside the string if it contains a comma or other punctuation reserved in email headers: `'"Example, Inc." <no-reply@example.com>'`. An apostrophe needs no quotes.
+- Left empty (the default), From is the SMTP username (`config.credentials.smtp.user_name`, a custom `credential_resolver`, or ENV `GMAIL_USER_NAME`).
+- Set it when the SMTP username is not an email address, as with providers that use a fixed login word. The provider must be allowed to send for the address's domain.
+- It changes only the sender. The SMTP login is resolved as before. Mailers the host defines itself do not read it.
+
 ## Email compliance (defined types)
 
 Emails for types registered with a `message:` MessageDefinition carry a compliance footer and, when eligible, RFC 8058 one-click unsubscribe headers. Undefined types get neither (their ERB templates are unchanged).
@@ -163,6 +176,7 @@ Emails for types registered with a `message:` MessageDefinition carry a complian
 
 - Notification catalog content (registered into CommandTower notification types)
 - `platform_enabled_channels` / channel policy injection
+- Email sender (`config.email.from`), see [Email sender](#email-sender)
 - Messaging adapter credentials (email / SMS / Pushover / Expo push) via initializer or ENV
 - Host product roles that grant CT-owned Me inbox/preferences/phone/pushover/`me_push` entities (and `admin` if used)
 - Product-specific operational tooling (announce rake tasks, welcome copy)

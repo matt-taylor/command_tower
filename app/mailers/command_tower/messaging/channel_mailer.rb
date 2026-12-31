@@ -8,8 +8,6 @@ module CommandTower
           raise ArgumentError, "rendered must be a RenderedPayload"
         end
 
-        from_address = smtp_from_address
-
         headers(rendered.headers)
 
         mail(
