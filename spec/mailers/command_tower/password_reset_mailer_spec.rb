@@ -55,4 +55,8 @@ RSpec.describe CommandTower::PasswordResetMailer do
       ).to include("unique-reset-token")
     end
   end
+
+  it_behaves_like "a mailer with a configurable sender" do
+    let(:deliver_mail) { described_class.reset_password("to@example.com", user, "reset-token-123").deliver_now }
+  end
 end

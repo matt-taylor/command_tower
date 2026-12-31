@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.28.0
+
+Email sender setting. No migration, no API change. See the [upgrade guide](docs/upgrades/0.28.0.md).
+
+### Added
+
+- `config.email.from` (default empty): the sender of every CommandTower email, name and address together, for example `"My App <no-reply@example.com>"`. It applies to password reset, email verification and Messaging email. Left empty, From is the SMTP username, as before. A malformed value is refused at boot.
+
 ## 0.27.0
 
 Inbox lifecycle and freshness. Two additive migrations (`messaging_inbox_items.resolved_at`, `messaging_communications.collapse_key`): run `command_tower:install:migrations` and `db:migrate` before new code serves traffic. See the [upgrade guide](docs/upgrades/0.27.0.md), the [API reference](docs/api_reference.md) and the [messaging guide](docs/messaging_integration_guide.md).

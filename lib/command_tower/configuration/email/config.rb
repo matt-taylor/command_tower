@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "mail"
+
 module CommandTower
   module Configuration
     module Email
@@ -13,6 +15,16 @@ module CommandTower
 
         ACTION_MAILER = Proc.new do |key, value|
           Rails.configuration.action_mailer.public_send(:"#{key}=", value)
+        end
+
+        # Blank (use the SMTP username), or exactly one address that has a domain.
+        SENDER_VALIDATOR = Proc.new do |value|
+          next true if value.blank?
+
+          addresses = Mail::AddressList.new(value).addresses
+          addresses.one? && addresses.first.domain.present?
+        rescue Mail::Field::ParseError
+          false
         end
 
         add_composer :port,
@@ -51,6 +63,16 @@ module CommandTower
           allowed: [TrueClass, FalseClass],
           default: true,
           &ACTION_MAILER
+
+        add_composer :from,
+          desc: "Sender (From) of every CommandTower email, name and address together, " \
+                "such as \"My App <no-reply@example.com>\". Left empty, From is the SMTP username",
+          allowed: String,
+          default: "",
+          default_shown: '""',
+          validator: SENDER_VALIDATOR,
+          invalid_message: "Must be one address with an optional name, such as \"My App <no-reply@example.com>\". " \
+                           "Quote a name that contains a comma."
 
         # Non-secret Gmail SMTP behavior helper. Credentials: config.credentials.smtp.* or ENV.
         def gmail!(

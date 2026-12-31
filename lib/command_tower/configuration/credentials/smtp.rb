@@ -11,7 +11,7 @@ module CommandTower
         include ClassComposer::Generator
 
         add_composer :user_name,
-          desc: "SMTP username. Explicit supply for Credential Resolution under config.credentials.smtp. Also used as Messaging ChannelMailer From when present. Alternatives: custom credential_resolver or GMAIL_USER_NAME ENV.",
+          desc: "SMTP username. Explicit supply for Credential Resolution under config.credentials.smtp. Also the From address of every CommandTower email when config.email.from is empty. Alternatives: custom credential_resolver or GMAIL_USER_NAME ENV.",
           allowed: String,
           default: "",
           default_shown: '""'
